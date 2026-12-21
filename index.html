@@ -282,6 +282,25 @@ html{scrollbar-color:#7a63ff #020207;scrollbar-width:thin}
 }
 @media(max-width:620px){.cosmic-life-page .cinema-scroll{height:calc(100vh + 3400px)}.cosmic-life-page .hero-title h1{font-size:75px}.cosmic-life-page .hero-title p{padding:0 25px;font-size:12px}.cosmic-life-page .scene-note{width:43vw;padding:13px}.cosmic-life-page .scene-note h3{font-size:20px}.cosmic-life-page .scene-note p{font-size:10px}.cosmic-life-page .note-left{left:3%;bottom:16%}.cosmic-life-page .note-right{right:3%;top:18%}.cosmic-life-page .stage-card{bottom:4%;padding:13px 15px}.cosmic-life-page .stage-card strong{font-size:18px}.cosmic-life-page .stage-card span{display:none}.cosmic-life-page .copy{left:6vw;right:6vw;top:45%}.cosmic-life-page .copy h2{font-size:51px}.cosmic-life-page .copy p{font-size:13px}.cosmic-life-page .chapter{padding:80px 18px}.cosmic-life-page .data-grid,.cosmic-life-page .galaxy-types,.cosmic-life-page .life-points{grid-template-columns:1fr}.cosmic-life-page .type-art{height:120px}.cosmic-life-page .blackhole-art{min-height:380px}.cosmic-life-page footer{flex-direction:column}
 }
+
+/* Responsive navigation and accessible controls */
+.top-menu-toggle{display:none;border:1px solid #ffffff30;border-radius:12px;background:#ffffff0b;padding:10px 14px;font-weight:700;cursor:pointer}
+.top-links button.active,.side-navboard button.active{color:#fff;background:#a477ff20;box-shadow:inset 0 0 0 1px #a477ff50}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #75efff;outline-offset:4px}
+.galaxy3d-stage{touch-action:none}
+.galaxy3d-toolbar .mini-btn[aria-pressed="true"]{background:#725cff30;border-color:#a477ff80;color:#fff}
+@media(max-width:1000px){
+ .top-nav{justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 16px}
+ .top-nav .logo{display:block;font-size:.9rem}
+ .top-menu-toggle{display:block}
+ .top-nav .top-links{display:none;width:100%;max-height:65dvh;overflow-y:auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .top-nav.menu-open .top-links{display:grid}
+ .top-nav .top-links button{padding:12px;font-size:.8rem;text-align:left;min-height:44px}
+ .galaxy3d-stage{height:clamp(300px,65svh,520px)}
+ .galaxy3d-toolbar{flex-wrap:wrap}
+}
+@media(max-width:480px){.top-nav{top:8px}.galaxy-tip{font-size:.63rem}.galaxy-hud{max-width:calc(100% - 32px)}}
+@media(prefers-reduced-motion:reduce){#universe .neon-star,#universe .shooting-star,#universe .nebula{animation:none!important}.shooting-star{display:none}}
 </style>
 </head>
 <body>
@@ -293,7 +312,7 @@ html{scrollbar-color:#7a63ff #020207;scrollbar-width:thin}
 <div id="grain"></div>
 <div id="universe"><div class="nebula n1"></div><div class="nebula n2"></div><div class="nebula n3"></div><div class="nebula n4"></div></div>
 
-<nav class="top-nav"><div class="logo">THE <span>MILKY WAY</span></div><div class="top-links">
+<nav class="top-nav" aria-label="Discovery navigation"><div class="logo">THE <span>MILKY WAY</span></div><button class="top-menu-toggle" id="topMenuToggle" type="button" aria-expanded="false" aria-controls="topLinks">Explore menu</button><div class="top-links" id="topLinks">
 <button onclick="go('home')">Home</button><button onclick="go('cosmicLife')">Cosmic Life</button><button onclick="go('galaxy3d')">3D Galaxy</button><button onclick="go('planets')">Planets</button><button onclick="go('playground')">Size Lab</button><button onclick="go('constellations')">✦ Night Sky</button><button onclick="go('astronaut')">Astronaut</button><button onclick="go('missions')">Missions</button><button class="accent-nav" onclick="go('codeGalaxy')">⌘ Code</button><button class="accent-nav ai-nav" onclick="go('galaxyAI')">✦ Galaxy AI</button>
 </div></nav>
 
@@ -464,7 +483,7 @@ html{scrollbar-color:#7a63ff #020207;scrollbar-width:thin}
 </section>
 
 <section id="galaxy3d"><div class="section-head"><div class="eyebrow">Explore / Interactive</div><h2>3D Galaxy Map</h2><p>Drag to rotate, use the mouse wheel to fly in and out, and click a glowing system to identify it.</p></div>
-<div class="galaxy3d-shell panel"><div class="galaxy3d-toolbar"><div class="left"><button class="mini-btn" onclick="galaxyReset()">Reset View</button><button class="mini-btn" onclick="galaxyAuto=!galaxyAuto">Auto Rotate</button><button class="mini-btn" onclick="galaxyZoom*=1.18">Fly In +</button><button class="mini-btn" onclick="galaxyZoom*=.84">Fly Out −</button></div><div class="tag">INTERACTIVE 3D</div></div><div class="galaxy3d-stage" id="galaxyStage"><canvas id="galaxyCanvas"></canvas><div class="galaxy-tip">Drag • Wheel • Click</div><div class="galaxy-hud" id="galaxyHud">Sector: MILKY-WAY / Local Arm</div></div></div></section>
+<div class="galaxy3d-shell panel"><div class="galaxy3d-toolbar"><div class="left"><button class="mini-btn" onclick="galaxyReset()">Reset View</button><button class="mini-btn" id="galaxyAutoButton" aria-pressed="true" onclick="toggleGalaxyAuto()">Auto Rotate</button><button class="mini-btn" onclick="zoomGalaxy(1.18)">Fly In +</button><button class="mini-btn" onclick="zoomGalaxy(.84)">Fly Out −</button></div><div class="tag">INTERACTIVE 3D</div></div><div class="galaxy3d-stage" id="galaxyStage"><canvas id="galaxyCanvas"></canvas><div class="galaxy-tip">Drag • Wheel • Click</div><div class="galaxy-hud" id="galaxyHud">Sector: MILKY-WAY / Local Arm</div></div></div></section>
 
 <section id="planets"><div class="section-head"><div class="eyebrow">Planet Cards • Size • Moons • Fun Facts</div><h2>Planet Explorer</h2><p>Click a neighbor to jump planets, or search to go straight to a world.</p></div>
 <div class="search-global" style="margin-bottom:28px"><input id="planetSearch" placeholder="Search a planet..."><button onclick="searchPlanets()">SEARCH</button></div>
@@ -524,9 +543,12 @@ html{scrollbar-color:#7a63ff #020207;scrollbar-width:thin}
 <footer>✦ MILKY WAY DISCOVERY PLATFORM ✦<br><br>Explore • Play • Discover • Create • Ask AI</footer>
 
 <script>
-const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);function go(id){document.getElementById(id).scrollIntoView({behavior:"smooth"})}
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);function go(id){
+ const target=document.getElementById(id);
+ if(target)target.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+}
 /* Neon background */
-const universe=$("#universe"),colors=["#fff","#85dfff","#69bfff","#8f7cff","#c178ff","#ff83dd","#a3ffff"];for(let i=0;i<340;i++){const s=document.createElement("div"),r=Math.random();let z;if(r<.06){z=4+Math.random()*4;s.className="neon-star big"}else if(r<.18){z=2+Math.random()*2.4;s.className="neon-star big"}else{z=.6+Math.random()*1.6;s.className="neon-star"}s.style.setProperty("--size",z+"px");s.style.setProperty("--x",Math.random()*100+"%");s.style.setProperty("--y",Math.random()*100+"%");s.style.setProperty("--color",colors[Math.floor(Math.random()*colors.length)]);s.style.setProperty("--opacity",.2+Math.random()*.8);s.style.setProperty("--duration",1.8+Math.random()*5+"s");s.style.setProperty("--delay",-Math.random()*7+"s");universe.appendChild(s)}for(let i=0;i<7;i++){const s=document.createElement("div");s.className="shooting-star";s.style.left=Math.random()*75+"%";s.style.top=Math.random()*45+"%";s.style.animationDelay=-Math.random()*18+"s";s.style.animationDuration=8+Math.random()*10+"s";universe.appendChild(s)}
+const universe=$("#universe"),colors=["#fff","#85dfff","#69bfff","#8f7cff","#c178ff","#ff83dd","#a3ffff"];const starCount=matchMedia("(max-width: 720px)").matches?120:240;for(let i=0;i<starCount;i++){const s=document.createElement("div"),r=Math.random();let z;if(r<.06){z=4+Math.random()*4;s.className="neon-star big"}else if(r<.18){z=2+Math.random()*2.4;s.className="neon-star big"}else{z=.6+Math.random()*1.6;s.className="neon-star"}s.style.setProperty("--size",z+"px");s.style.setProperty("--x",Math.random()*100+"%");s.style.setProperty("--y",Math.random()*100+"%");s.style.setProperty("--color",colors[Math.floor(Math.random()*colors.length)]);s.style.setProperty("--opacity",.2+Math.random()*.8);s.style.setProperty("--duration",1.8+Math.random()*5+"s");s.style.setProperty("--delay",-Math.random()*7+"s");universe.appendChild(s)}for(let i=0;i<7;i++){const s=document.createElement("div");s.className="shooting-star";s.style.left=Math.random()*75+"%";s.style.top=Math.random()*45+"%";s.style.animationDelay=-Math.random()*18+"s";s.style.animationDuration=8+Math.random()*10+"s";universe.appendChild(s)}
 
 /* Data / Storage layer */
 const planets=[
@@ -582,10 +604,32 @@ function searchPlanets(){const q=$("#planetSearch").value.trim().toLowerCase();i
 function globalSearch(){const q=$("#globalSearch").value.trim().toLowerCase(),r=$("#globalResults");if(!q){r.classList.remove("open");return}const hits=[];planets.forEach(p=>{if((p.name+" "+p.fact+" "+p.fun).toLowerCase().includes(q))hits.push({type:"Planet",name:p.name,action:`openPlanet('${p.name}')`})});Object.entries(consts||{}).forEach(([n,d])=>{if(n.toLowerCase().includes(q))hits.push({type:"Constellation",name:n,action:`go('constellations');setTimeout(()=>focusConstellation('${n}'),400)`});d.stars.forEach(s=>{if(s[2].toLowerCase().includes(q))hits.push({type:"Star",name:s[2],action:`go('constellations');setTimeout(()=>searchSkyFromGlobal('${s[2]}'),400)`})})});missions.forEach(m=>{if((m.name+" "+m.summary+" "+m.agency).toLowerCase().includes(q))hits.push({type:"Mission",name:m.name,action:`go('missions')`})});r.innerHTML=hits.length?hits.map(h=>`<div class="result-row" onclick="${h.action};document.getElementById('globalResults').classList.remove('open')"><strong>${h.name}</strong> <span class="meta-pill">${h.type}</span></div>`).join(""):`<div class="result-row">No results found.</div>`;r.classList.add("open")}
 
 /* 3D galaxy canvas */
-const gc=$("#galaxyCanvas"),gctx=gc.getContext("2d"),gstage=$("#galaxyStage");let galaxyRotX=.25,galaxyRotY=.35,galaxyZoom=1,galaxyAuto=true,gdrag=false,gpx=0,gpy=0;const gstars=Array.from({length:950},(_,i)=>{const arm=i%4,rad=Math.pow(Math.random(),.6)*360,ang=rad*.035+arm*Math.PI/2+(Math.random()-.5)*.7;return{x:Math.cos(ang)*rad+(Math.random()-.5)*30,y:(Math.random()-.5)*45*(1-rad/420),z:Math.sin(ang)*rad+(Math.random()-.5)*30,b:Math.random(),name:i<8?planets[i].name:null}});function resizeGalaxy(){const dpr=Math.min(devicePixelRatio||1,2),r=gstage.getBoundingClientRect();gc.width=r.width*dpr;gc.height=r.height*dpr;gctx.setTransform(dpr,0,0,dpr,0,0)}resizeGalaxy();addEventListener("resize",resizeGalaxy);
-function galaxyReset(){galaxyRotX=.25;galaxyRotY=.35;galaxyZoom=1}gstage.onpointerdown=e=>{gdrag=true;gpx=e.clientX;gpy=e.clientY;gstage.classList.add("dragging")};gstage.onpointermove=e=>{if(!gdrag)return;galaxyRotY+=(e.clientX-gpx)*.006;galaxyRotX+=(e.clientY-gpy)*.006;gpx=e.clientX;gpy=e.clientY};gstage.onpointerup=()=>{gdrag=false;gstage.classList.remove("dragging")};gstage.addEventListener("wheel",e=>{e.preventDefault();galaxyZoom*=e.deltaY<0?1.08:.92;galaxyZoom=Math.max(.45,Math.min(3.2,galaxyZoom))},{passive:false});
+const gc=$("#galaxyCanvas"),gctx=gc.getContext("2d"),gstage=$("#galaxyStage");let galaxyRotX=.25,galaxyRotY=.35,galaxyZoom=1,galaxyAuto=!matchMedia("(prefers-reduced-motion: reduce)").matches,gdrag=false,gpx=0,gpy=0;const gstars=Array.from({length:950},(_,i)=>{const arm=i%4,rad=Math.pow(Math.random(),.6)*360,ang=rad*.035+arm*Math.PI/2+(Math.random()-.5)*.7;return{x:Math.cos(ang)*rad+(Math.random()-.5)*30,y:(Math.random()-.5)*45*(1-rad/420),z:Math.sin(ang)*rad+(Math.random()-.5)*30,b:Math.random(),name:i<8?planets[i].name:null}});function resizeGalaxy(){const dpr=Math.min(devicePixelRatio||1,2),r=gstage.getBoundingClientRect();gc.width=r.width*dpr;gc.height=r.height*dpr;gctx.setTransform(dpr,0,0,dpr,0,0)}resizeGalaxy();addEventListener("resize",resizeGalaxy);
+function galaxyReset(){galaxyRotX=.25;galaxyRotY=.35;galaxyZoom=1}
+function zoomGalaxy(factor){galaxyZoom=Math.max(.45,Math.min(3.2,galaxyZoom*factor))}
+function toggleGalaxyAuto(){galaxyAuto=!galaxyAuto;$("#galaxyAutoButton").setAttribute("aria-pressed",String(galaxyAuto))}
+$("#galaxyAutoButton").setAttribute("aria-pressed",String(galaxyAuto));
+gstage.onpointerdown=e=>{
+ if(e.button!==0)return;
+ gdrag=true;gpx=e.clientX;gpy=e.clientY;gstage.setPointerCapture(e.pointerId);gstage.classList.add("dragging");
+};
+gstage.onpointermove=e=>{if(!gdrag)return;galaxyRotY+=(e.clientX-gpx)*.006;galaxyRotX+=(e.clientY-gpy)*.006;gpx=e.clientX;gpy=e.clientY};
+function finishGalaxyDrag(){gdrag=false;gstage.classList.remove("dragging")}
+gstage.onpointerup=finishGalaxyDrag;gstage.onpointercancel=finishGalaxyDrag;gstage.onlostpointercapture=finishGalaxyDrag;
+gstage.addEventListener("wheel",e=>{e.preventDefault();zoomGalaxy(e.deltaY<0?1.08:.92)},{passive:false});
 gstage.onclick=e=>{$("#galaxyHud").textContent="Sector scan complete • Local Arm • "+Math.round(galaxyZoom*100)+"% zoom"};
-function drawGalaxy(){const r=gstage.getBoundingClientRect(),w=r.width,h=r.height;gctx.clearRect(0,0,w,h);if(galaxyAuto&&!gdrag)galaxyRotY+=.0018;const cy=Math.cos(galaxyRotY),sy=Math.sin(galaxyRotY),cx=Math.cos(galaxyRotX),sx=Math.sin(galaxyRotX);const pts=[];for(const s of gstars){let x=s.x*cy-s.z*sy,z=s.x*sy+s.z*cy,y=s.y;let yy=y*cx-z*sx,zz=y*sx+z*cx;const depth=700+zz*galaxyZoom,scale=520/depth*galaxyZoom;pts.push({x:w/2+x*scale,y:h/2+yy*scale,z:zz,b:s.b,name:s.name,scale})}pts.sort((a,b)=>a.z-b.z);for(const p of pts){const a=Math.max(.12,Math.min(1,.25+p.b*.8));const size=(p.name?4:1.1+p.b*1.8)*Math.max(.5,p.scale*1.3);gctx.beginPath();gctx.fillStyle=p.name?`rgba(150,210,255,${a})`:`rgba(220,230,255,${a})`;gctx.shadowBlur=p.name?18:5;gctx.shadowColor=p.name?"#7fcfff":"#8c7cff";gctx.arc(p.x,p.y,size,0,Math.PI*2);gctx.fill();if(p.name){gctx.shadowBlur=0;gctx.fillStyle="#cbd5ff";gctx.font="11px Arial";gctx.fillText(p.name,p.x+7,p.y-7)}}requestAnimationFrame(drawGalaxy)}drawGalaxy();
+let galaxyVisible=true;
+if("IntersectionObserver" in window){
+ new IntersectionObserver(([entry])=>{galaxyVisible=entry.isIntersecting}).observe(gstage);
+}
+let lastGalaxyFrame="";
+function drawGalaxy(){
+ requestAnimationFrame(drawGalaxy);
+ if(!galaxyVisible||document.hidden)return;
+ const frame=[galaxyRotX,galaxyRotY,galaxyZoom,gc.width,gc.height].join(",");
+ if((!galaxyAuto||gdrag)&&frame===lastGalaxyFrame)return;
+ lastGalaxyFrame=frame;
+ const r=gstage.getBoundingClientRect(),w=r.width,h=r.height;gctx.clearRect(0,0,w,h);if(galaxyAuto&&!gdrag)galaxyRotY+=.0018;const cy=Math.cos(galaxyRotY),sy=Math.sin(galaxyRotY),cx=Math.cos(galaxyRotX),sx=Math.sin(galaxyRotX);const pts=[];for(const s of gstars){let x=s.x*cy-s.z*sy,z=s.x*sy+s.z*cy,y=s.y;let yy=y*cx-z*sx,zz=y*sx+z*cx;const depth=700+zz*galaxyZoom;if(depth<45)continue;const scale=520/depth*galaxyZoom;pts.push({x:w/2+x*scale,y:h/2+yy*scale,z:zz,b:s.b,name:s.name,scale})}pts.sort((a,b)=>a.z-b.z);for(const p of pts){const a=Math.max(.12,Math.min(1,.25+p.b*.8));const size=(p.name?4:1.1+p.b*1.8)*Math.max(.5,p.scale*1.3);gctx.beginPath();gctx.fillStyle=p.name?`rgba(150,210,255,${a})`:`rgba(220,230,255,${a})`;gctx.shadowBlur=p.name?18:5;gctx.shadowColor=p.name?"#7fcfff":"#8c7cff";gctx.arc(p.x,p.y,size,0,Math.PI*2);gctx.fill();if(p.name){gctx.shadowBlur=0;gctx.fillStyle="#cbd5ff";gctx.font="11px Arial";gctx.fillText(p.name,p.x+7,p.y-7)}}}drawGalaxy();
 
 /* Size comparison */
 const aSel=$("#compareA"),bSel=$("#compareB");planets.forEach((p,i)=>{aSel.add(new Option(p.name,p.name));bSel.add(new Option(p.name,p.name))});aSel.value="Earth";bSel.value="Jupiter";function comparePlanets(){const a=planets.find(p=>p.name===aSel.value),b=planets.find(p=>p.name===bSel.value),max=Math.max(a.diameter,b.diameter),base=240,sa=Math.max(28,base*a.diameter/max),sb=Math.max(28,base*b.diameter/max);$("#compareStage").innerHTML=`<div class="planet-ball" style="width:${sa}px;height:${sa}px;background:radial-gradient(circle at 35% 30%,#8fd3ff,#3350a7);color:#8fd3ff">${a.name}</div><div class="planet-ball" style="width:${sb}px;height:${sb}px;background:radial-gradient(circle at 35% 30%,#d9a0ff,#6f3aa5);color:#d9a0ff">${b.name}</div>`;$("#compareTextA").textContent=`${a.name}: ${a.diameter.toLocaleString()} km`;$("#compareTextB").textContent=`${b.name}: ${b.diameter.toLocaleString()} km`}comparePlanets();
@@ -636,12 +680,18 @@ function updateScrollProgress(){const h=document.documentElement,barEl=$("#scrol
 addEventListener("scroll",()=>{const navEl=$(".top-nav");if(navEl)navEl.classList.toggle("scrolled",scrollY>40);updateScrollProgress()},{passive:true});
 updateScrollProgress();
 
+const topNav=$(".top-nav"),topMenuToggle=$("#topMenuToggle");
+function setTopMenu(open){topNav.classList.toggle("menu-open",open);topMenuToggle.setAttribute("aria-expanded",String(open))}
+topMenuToggle.addEventListener("click",()=>setTopMenu(!topNav.classList.contains("menu-open")));
+$("#topLinks").addEventListener("click",e=>{if(e.target.closest("button"))setTopMenu(false)});
+document.addEventListener("click",e=>{if(!topNav.contains(e.target))setTopMenu(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&topNav.classList.contains("menu-open")){setTopMenu(false);topMenuToggle.focus()}});
 const navBtnList=[...$$(".top-links button"),...$$(".side-navboard button")];
 navBtnList.forEach(b=>{const nm=(b.getAttribute("onclick")||"").match(/go\('([^']+)'\)/);if(nm)b.dataset.section=nm[1]});
 
 if("IntersectionObserver" in window){
 const sectionElList=[...$$("section[id]")];
-const navObs=new IntersectionObserver(entries=>{entries.forEach(en=>{if(en.isIntersecting){const sid=en.target.id;navBtnList.forEach(b=>b.classList.toggle("active",b.dataset.section===sid))}})},{rootMargin:"-45% 0px -50% 0px",threshold:0});
+const navObs=new IntersectionObserver(entries=>{entries.forEach(en=>{if(en.isIntersecting){const sid=en.target.id;navBtnList.forEach(b=>{const active=b.dataset.section===sid;b.classList.toggle("active",active);if(active)b.setAttribute("aria-current","location");else b.removeAttribute("aria-current")})}})},{rootMargin:"-45% 0px -50% 0px",threshold:0});
 sectionElList.forEach(s=>navObs.observe(s));
 
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
@@ -670,6 +720,7 @@ const copyData={
   blackholes:{title:'Les trous noirs.',sub:'Des objets extrêmes révélés par leurs effets.',left:'Gravité',right:'Espace-temps',text:'Au-delà de l’horizon, la lumière ne peut plus s’échapper.',text2:'La matière autour d’un trou noir peut devenir très lumineuse.'}
 };
 function setMode(mode){
+ if(stage.dataset.mode===mode)return;
  stage.dataset.mode=mode;
  const d=copyData[mode]||copyData.hero;
  document.getElementById('stageLabel').textContent=d.title;
