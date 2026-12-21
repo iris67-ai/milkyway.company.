@@ -19,6 +19,21 @@
 .grid{width:min(1200px,100%);margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}.photo-card{position:relative;min-height:410px;overflow:hidden;border-radius:27px;cursor:pointer;border:1px solid #ffffff21;background:#070812;box-shadow:0 25px 80px #0009;transition:.4s}.photo-card:hover{transform:translateY(-8px) scale(1.012);border-color:#a484ff7a}.photo-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.66) contrast(1.14) saturate(.82);transition:.8s}.photo-card:hover img{transform:scale(1.09)}.photo-overlay{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;padding:23px;background:linear-gradient(to top,#02030bfd,#02030bbf 28%,#02030b2b 70%,#0000000f)}.tag{display:inline-block;width:max-content;padding:5px 9px;border-radius:999px;border:1px solid #8987ff4f;color:#d0d7ff;background:#6864ff29;font-size:.65rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}.meta-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.meta-pill{font-size:.66rem;padding:5px 8px;border-radius:999px;background:#ffffff0c;border:1px solid #ffffff14;color:#b9c2df}
 .feature{width:min(1200px,100%);margin:auto;display:grid;grid-template-columns:1.15fr .85fr;overflow:hidden;border-radius:30px;background:#070914;border:1px solid #ffffff21;box-shadow:0 30px 100px #000}.feature-image{position:relative;min-height:570px}.feature-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.72) contrast(1.12) saturate(.85)}.feature-image::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 45%,#070914 100%)}.feature-content{display:flex;flex-direction:column;justify-content:center;padding:50px}
 
+/* Interactive discovery search and saved worlds */
+.hero-search-pill:focus-within,.search-global:focus-within{border-color:#a477ff;box-shadow:0 0 0 3px #a477ff20}
+#globalResults{max-height:min(33vh,320px);overflow-y:auto;padding:7px;margin:10px 0 0;text-align:left}
+#globalResults .result-row{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;text-align:left;background:transparent;color:var(--text);border:0;border-radius:8px;min-height:44px;cursor:pointer}
+#globalResults .result-row:hover,#globalResults .result-row:focus-visible{background:#a477ff25;outline:2px solid #a477ff;outline-offset:-2px}
+.search-feedback{color:var(--muted);font-size:.85rem;padding:10px;margin:0}
+#planetSearchFeedback{max-width:900px;margin:-18px auto 20px;padding:0}
+.saved-worlds{width:min(1200px,100%);margin:20px auto 0;padding:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.saved-worlds h3{margin:0 0 6px}.saved-worlds p{font-size:.85rem;margin:0}
+.saved-worlds-list{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.saved-worlds-list button{cursor:pointer;border:1px solid #ffffff26;border-radius:999px;padding:9px 14px;background:#ffffff09;color:var(--text)}
+.saved-worlds-list button:hover,.saved-worlds-list button:focus-visible,#savePlanetButton[aria-pressed="true"]{background:#a477ff28;border-color:#a477ff}
+.mission-card{scroll-margin-top:110px}
+.mission-card.search-highlight{outline:2px solid #75efff;outline-offset:4px}
+
 /* 3D Galaxy */
 .galaxy3d-shell{width:min(1280px,100%);margin:auto;overflow:hidden}.galaxy3d-toolbar{display:flex;gap:8px;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid #ffffff14}.galaxy3d-toolbar .left{display:flex;gap:8px;flex-wrap:wrap}.mini-btn{border:1px solid #ffffff20;background:#ffffff08;color:#cbd3ed;border-radius:10px;padding:9px 12px;cursor:pointer}.mini-btn:hover{background:#725cff1c;color:#fff}.galaxy3d-stage{position:relative;height:620px;background:radial-gradient(circle,#11183c,#04050c 62%,#010104);overflow:hidden;cursor:grab}.galaxy3d-stage.dragging{cursor:grabbing}#galaxyCanvas{width:100%;height:100%;display:block}.galaxy-hud{position:absolute;left:16px;bottom:16px;padding:10px 12px;border-radius:12px;background:#03040dbb;border:1px solid #ffffff17;color:#8f99ba;font:12px Consolas,monospace}.galaxy-tip{position:absolute;right:16px;top:16px;padding:10px 12px;border-radius:12px;background:#03040dbb;border:1px solid #ffffff17;color:#aeb7d2;font-size:.72rem}
 
@@ -306,8 +321,8 @@ html{scrollbar-color:#7a63ff #020207;scrollbar-width:thin}
 <div class="eyebrow">Milky Way Discovery Platform</div>
 <h1>The<br>Milky Way</h1>
 <p>Explore a mysterious universe with a fly-through galaxy, planet facts, size experiments, star finder, astronaut tools, missions and an AI space assistant.</p>
-<div class="hero-search-pill"><span class="hsp-icon">🔍</span><input id="globalSearch" placeholder="Search planets, stars or missions..."><button class="hsp-go" onclick="globalSearch()" aria-label="Search">→</button></div>
-<div id="globalResults" class="search-results panel"></div>
+<div class="hero-search-pill"><span class="hsp-icon">🔍</span><input id="globalSearch" type="search" aria-label="Search the discovery platform" aria-controls="globalResults" autocomplete="off" placeholder="Search planets, stars or missions..."><button class="hsp-go" onclick="globalSearch()" aria-label="Search">→</button></div>
+<div id="globalResults" class="search-results panel" aria-label="Search results"></div>
 <div class="hero-pills">
 <button class="hero-pill" onclick="go('galaxy3d')"><span class="hp-icon">🚀</span><span class="hp-label">Fly through the galaxy</span><span class="hp-arrow">→</span></button>
 <button class="hero-pill" onclick="go('constellations')"><span class="hp-icon">✦</span><span class="hp-label">Find stars</span><span class="hp-arrow">→</span></button>
@@ -467,8 +482,14 @@ html{scrollbar-color:#7a63ff #020207;scrollbar-width:thin}
 <div class="galaxy3d-shell panel"><div class="galaxy3d-toolbar"><div class="left"><button class="mini-btn" onclick="galaxyReset()">Reset View</button><button class="mini-btn" onclick="galaxyAuto=!galaxyAuto">Auto Rotate</button><button class="mini-btn" onclick="galaxyZoom*=1.18">Fly In +</button><button class="mini-btn" onclick="galaxyZoom*=.84">Fly Out −</button></div><div class="tag">INTERACTIVE 3D</div></div><div class="galaxy3d-stage" id="galaxyStage"><canvas id="galaxyCanvas"></canvas><div class="galaxy-tip">Drag • Wheel • Click</div><div class="galaxy-hud" id="galaxyHud">Sector: MILKY-WAY / Local Arm</div></div></div></section>
 
 <section id="planets"><div class="section-head"><div class="eyebrow">Planet Cards • Size • Moons • Fun Facts</div><h2>Planet Explorer</h2><p>Click a neighbor to jump planets, or search to go straight to a world.</p></div>
-<div class="search-global" style="margin-bottom:28px"><input id="planetSearch" placeholder="Search a planet..."><button onclick="searchPlanets()">SEARCH</button></div>
+<div class="search-global" style="margin-bottom:28px"><input id="planetSearch" type="search" aria-label="Find a planet" autocomplete="off" placeholder="Search a planet..."><button onclick="searchPlanets()">SEARCH</button></div>
+<p id="planetSearchFeedback" class="search-feedback" role="status" hidden></p>
 <div class="spaceedu-card panel" id="planetShowcaseCard"></div>
+<div class="panel saved-worlds">
+ <div><h3>Saved planets</h3><p id="savedPlanetStatus" role="status">Build your own collection of worlds.</p></div>
+ <button class="btn" id="savePlanetButton" type="button" aria-pressed="false" onclick="toggleSavedPlanet()">Save planet</button>
+ <div class="saved-worlds-list" id="savedPlanets" aria-label="Your saved planets"></div>
+</div>
 </section>
 
 <section id="playground"><div class="section-head"><div class="eyebrow">Interactive Scale Experiment</div><h2>Size Comparison Playground</h2><p>Choose two worlds and compare their diameters visually.</p></div><div class="panel lab-card" style="width:min(1200px,100%);margin:auto">
@@ -552,13 +573,39 @@ const missions=[
 
 function renderPlanetCards(data=planets){$("#planetGrid").innerHTML=data.map(p=>`<article class="photo-card" onclick="openPlanet('${p.name}')"><img src="${p.image}" alt="${p.name}" loading="lazy"><div class="photo-overlay"><span class="tag">${p.type}</span><h3>${p.name}</h3><p>${p.fact}</p><div class="meta-row"><span class="meta-pill">Ø ${p.diameter.toLocaleString()} km</span><span class="meta-pill">${p.moons} moon${p.moons===1?"":"s"}</span><span class="meta-pill">${p.gravity} g</span></div></div></article>`).join("")}
 let showcaseIndex=2;
+const savedPlanets=new Set();
+try{
+ const stored=JSON.parse(localStorage.getItem("milkywaySavedPlanets")||"[]");
+ if(Array.isArray(stored))stored.filter(name=>planets.some(p=>p.name===name)).forEach(name=>savedPlanets.add(name));
+}catch{}
+function renderSavedPlanets(){
+ const current=planets[showcaseIndex],saved=savedPlanets.has(current.name),button=$("#savePlanetButton"),list=$("#savedPlanets");
+ button.textContent=saved?"Remove "+current.name:"Save "+current.name;
+ button.setAttribute("aria-pressed",String(saved));
+ $("#savedPlanetStatus").textContent=savedPlanets.size?`${savedPlanets.size} of ${planets.length} planets saved.`:"Build your own collection of worlds.";
+ list.replaceChildren();
+ planets.forEach((p,index)=>{
+  if(!savedPlanets.has(p.name))return;
+  const item=document.createElement("button");
+  item.type="button";item.textContent=p.name;
+  item.addEventListener("click",()=>{setShowcase(index);$("#savePlanetButton").focus()});
+  list.append(item);
+ });
+}
+function toggleSavedPlanet(){
+ const name=planets[showcaseIndex].name;
+ if(savedPlanets.has(name))savedPlanets.delete(name);else savedPlanets.add(name);
+ renderSavedPlanets();
+ try{localStorage.setItem("milkywaySavedPlanets",JSON.stringify([...savedPlanets]))}
+ catch{$("#savedPlanetStatus").textContent="Your collection is available for this visit."}
+}
 function typeRing(t){return t==="Terrestrial"?"#72ccff":t==="Gas Giant"?"#ffb86b":"#75efff"}
 const showcaseIcons={diameter:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/></svg>',moons:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>',gravity:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v14M6 11l6 6 6-6"/></svg>',type:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9"/></svg>'};
 function renderShowcase(){const cardEl=$("#planetShowcaseCard");if(!cardEl)return;const p=planets[showcaseIndex],prev=planets[(showcaseIndex-1+planets.length)%planets.length],next=planets[(showcaseIndex+1)%planets.length];cardEl.innerHTML=`<button class="ps-neighbor ps-prev" onclick="showcaseShift(-1)" aria-label="Previous planet"><span class="ps-thumb" style="background-image:url('${prev.image}')"></span><small>${prev.name}</small></button><button class="ps-neighbor ps-next" onclick="showcaseShift(1)" aria-label="Next planet"><span class="ps-thumb" style="background-image:url('${next.image}')"></span><small>${next.name}</small></button><div class="ps-main"><div class="eyebrow">Planet</div><h2 class="ps-name">${p.name}</h2><p class="ps-desc">${p.fact}</p><div class="showcase-stats"><div class="showcase-stat"><span class="stat-icon">${showcaseIcons.diameter}</span><small>${p.diameter.toLocaleString()} km</small></div><div class="showcase-stat"><span class="stat-icon">${showcaseIcons.moons}</span><small>${p.moons} moon${p.moons===1?"":"s"}</small></div><div class="showcase-stat"><span class="stat-icon">${showcaseIcons.gravity}</span><small>${p.gravity}× gravity</small></div><div class="showcase-stat"><span class="stat-icon">${showcaseIcons.type}</span><small>${p.type}</small></div></div><div class="actions" style="justify-content:flex-start"><button class="btn primary" onclick="openPlanet('${p.name}')">Full Details</button><button class="btn" onclick="askAIAboutPlanet('${p.name}')">Ask Galaxy AI</button></div><div class="showcase-dots">${planets.map((_,i)=>`<span class="${i===showcaseIndex?"active":""}" onclick="setShowcase(${i})"></span>`).join("")}</div></div><div class="ps-planet-visual" style="background-image:url('${p.image}');--ring:${typeRing(p.type)}"></div>`}
-function setShowcase(i){showcaseIndex=(i+planets.length)%planets.length;renderShowcase()}
+function setShowcase(i){showcaseIndex=(i+planets.length)%planets.length;renderShowcase();renderSavedPlanets()}
 function showcaseShift(d){setShowcase(showcaseIndex+d)}
 function askAIAboutPlanet(name){go("galaxyAI");setTimeout(()=>{aiInput.value=`Tell me more about ${name}. Explain its key features, atmosphere and what makes it unique.`;aiInput.focus()},400)}
-renderShowcase();
+renderShowcase();renderSavedPlanets();
 function renderSimple(data,id){$("#"+id).innerHTML=data.map(x=>`<article class="photo-card"><img src="${x[2]}" alt="${x[0]}" loading="lazy"><div class="photo-overlay"><span class="tag">${x[1]}</span><h3>${x[0]}</h3><p>${x[3]}</p></div></article>`).join("")}
 const ICON_WAVE='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 15c2 -2 4 -2 6 0s4 2 6 0 4 -2 6 0M2 19c2 -2 4 -2 6 0s4 2 6 0 4 -2 6 0"/></svg>';
 const ICON_ISLAND='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 18c3 -8 6 -12 9 -12s6 4 9 12"/><path d="M2 20h20"/></svg>';
@@ -573,13 +620,76 @@ function zoomEarth(){const orbEl=$("#earthOrb");if(!orbEl)return;orbEl.classList
 const phenomena=[{name:"Tunguska Event, 1908",desc:"A massive airburst over Siberia flattened 80 million trees across 2,000 km² — still one of the largest impact-related explosions in recorded history."},{name:"Krakatoa Eruption, 1883",desc:"One of the most violent volcanic eruptions ever recorded; the sound was heard nearly 4,800 km away."},{name:"Chicxulub Impact, ~66M years ago",desc:"An asteroid strike off modern-day Mexico is linked to the mass extinction that ended the age of dinosaurs."},{name:"Bermuda Triangle",desc:"A stretch of the Atlantic long associated with unexplained disappearances — more folklore than proven anomaly."},{name:"Carrington Event, 1859",desc:"The most powerful geomagnetic storm on record lit up auroras worldwide and disrupted telegraph systems."}];
 function renderPhenomena(){const el=$("#phenomenaList");if(!el)return;el.innerHTML=phenomena.map(p=>`<div class="phenomena-pill"><strong>${p.name}</strong><span>${p.desc}</span></div>`).join("")}
 renderEarthCategories();renderEarthGrid();renderPhenomena();
-$("#missionGrid").innerHTML=missions.map(m=>`<article class="panel mission-card"><div class="mission-meta"><span>${m.agency}</span><span class="tag">${m.status}</span></div><h3>${m.name}</h3><p>${m.summary}</p><div class="progress"><span style="--p:${m.progress}%"></span></div><div class="mission-meta" style="margin-top:8px"><span>Project progress</span><strong>${m.progress}%</strong></div></article>`).join("");
+$("#missionGrid").innerHTML=missions.map((m,i)=>`<article class="panel mission-card" id="mission-${i}" tabindex="-1"><div class="mission-meta"><span>${m.agency}</span><span class="tag">${m.status}</span></div><h3>${m.name}</h3><p>${m.summary}</p><div class="progress"><span style="--p:${m.progress}%"></span></div><div class="mission-meta" style="margin-top:8px"><span>Project progress</span><strong>${m.progress}%</strong></div></article>`).join("");
 
 function openPlanet(name){const p=planets.find(x=>x.name===name);const m=document.createElement("div");m.className="modal";m.innerHTML=`<div class="modal-box"><img class="modal-image" src="${p.image}" alt="${p.name}"><div class="modal-content"><button class="close" onclick="this.closest('.modal').remove()">Close</button><span class="tag">${p.type}</span><h2>${p.name}</h2><p>${p.fact}</p><div class="meta-row"><span class="meta-pill">Diameter: ${p.diameter.toLocaleString()} km</span><span class="meta-pill">Moons: ${p.moons}</span><span class="meta-pill">Gravity: ${p.gravity} × Earth</span></div><p style="margin-top:18px"><strong>Fun fact:</strong> ${p.fun}</p></div></div>`;m.onclick=e=>{if(e.target===m)m.remove()};document.body.append(m)}
-function searchPlanets(){const q=$("#planetSearch").value.trim().toLowerCase();if(!q)return;const idx=planets.findIndex(p=>(p.name+" "+p.type+" "+p.fact+" "+p.fun).toLowerCase().includes(q));if(idx===-1){alert("No matching planet found.")}else{setShowcase(idx)}}
+function searchPlanets(){
+ const q=$("#planetSearch").value.trim().toLowerCase(),feedback=$("#planetSearchFeedback");
+ if(!q){feedback.hidden=true;return;}
+ const exact=planets.findIndex(p=>p.name.toLowerCase()===q);
+ const idx=exact>=0?exact:planets.findIndex(p=>(p.name+" "+p.type+" "+p.fact+" "+p.fun).toLowerCase().includes(q));
+ feedback.hidden=false;
+ if(idx<0){feedback.textContent="No matching planet. Try a name or planet type.";return;}
+ feedback.textContent="Showing "+planets[idx].name;
+ setShowcase(idx);
+}
+$("#planetSearch").addEventListener("keydown",e=>{if(e.key==="Enter")searchPlanets()});
+$("#skySearch").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.value.trim())searchSky()});
 
 /* Global search */
-function globalSearch(){const q=$("#globalSearch").value.trim().toLowerCase(),r=$("#globalResults");if(!q){r.classList.remove("open");return}const hits=[];planets.forEach(p=>{if((p.name+" "+p.fact+" "+p.fun).toLowerCase().includes(q))hits.push({type:"Planet",name:p.name,action:`openPlanet('${p.name}')`})});Object.entries(consts||{}).forEach(([n,d])=>{if(n.toLowerCase().includes(q))hits.push({type:"Constellation",name:n,action:`go('constellations');setTimeout(()=>focusConstellation('${n}'),400)`});d.stars.forEach(s=>{if(s[2].toLowerCase().includes(q))hits.push({type:"Star",name:s[2],action:`go('constellations');setTimeout(()=>searchSkyFromGlobal('${s[2]}'),400)`})})});missions.forEach(m=>{if((m.name+" "+m.summary+" "+m.agency).toLowerCase().includes(q))hits.push({type:"Mission",name:m.name,action:`go('missions')`})});r.innerHTML=hits.length?hits.map(h=>`<div class="result-row" onclick="${h.action};document.getElementById('globalResults').classList.remove('open')"><strong>${h.name}</strong> <span class="meta-pill">${h.type}</span></div>`).join(""):`<div class="result-row">No results found.</div>`;r.classList.add("open")}
+function closeGlobalSearch(){
+ const results=$("#globalResults");results.classList.remove("open");
+}
+function openMissionFromSearch(index){
+ const card=document.getElementById("mission-"+index);
+ card.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});
+ card.focus({preventScroll:true});card.classList.add("search-highlight");
+ setTimeout(()=>card.classList.remove("search-highlight"),1800);
+}
+function globalSearch(){
+ const q=$("#globalSearch").value.trim().toLowerCase(),r=$("#globalResults");
+ r.replaceChildren();
+ if(!q){closeGlobalSearch();return;}
+ const hits=[];
+ function addHit(type,name,description,action){
+  const title=name.toLowerCase();
+  if(![type,name,description].join(" ").toLowerCase().includes(q))return;
+  hits.push({type,name,action,rank:title===q?0:title.startsWith(q)?1:title.includes(q)?2:3});
+ }
+ planets.forEach((p,i)=>addHit("Planet",p.name,[p.type,p.fact,p.fun].join(" "),()=>{setShowcase(i);go("planets")}));
+ Object.entries(consts).forEach(([name,d])=>{
+  addHit("Constellation",name,"",()=>{go("constellations");focusConstellation(name)});
+  d.stars.forEach(star=>addHit("Star",star[2],star[6],()=>{go("constellations");$("#skySearch").value=star[2];selectStar(name,star,d.color);focusSelectedStar()}));
+ });
+ missions.forEach((m,i)=>addHit("Mission",m.name,[m.summary,m.agency,m.status].join(" "),()=>openMissionFromSearch(i)));
+ hits.sort((a,b)=>a.rank-b.rank||a.name.localeCompare(b.name));
+ const status=document.createElement("p");status.className="search-feedback";status.setAttribute("role","status");
+ status.textContent=hits.length?`${hits.length} result${hits.length===1?"":"s"}`:"No matches. Try another planet, star or mission.";
+ r.append(status);
+ hits.forEach(hit=>{
+  const item=document.createElement("button"),name=document.createElement("strong"),type=document.createElement("span");
+  item.type="button";item.className="result-row";name.textContent=hit.name;type.className="meta-pill";type.textContent=hit.type;
+  item.append(name,type);
+  item.addEventListener("click",()=>{closeGlobalSearch();hit.action()});r.append(item);
+ });
+ r.classList.add("open");
+}
+const globalSearchInput=$("#globalSearch"),globalResults=$("#globalResults");
+globalSearchInput.addEventListener("input",globalSearch);
+globalSearchInput.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){closeGlobalSearch();return;}
+ if(e.key==="Enter"){globalSearch();globalResults.querySelector("button")?.click();return;}
+ if(e.key==="ArrowDown"){e.preventDefault();globalResults.querySelector("button")?.focus()}
+});
+globalResults.addEventListener("keydown",e=>{
+ const buttons=[...globalResults.querySelectorAll("button")],index=buttons.indexOf(document.activeElement);
+ if(e.key==="Escape"){closeGlobalSearch();globalSearchInput.focus();return;}
+ if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+  e.preventDefault();const next=index+(e.key==="ArrowDown"?1:-1);
+  if(next<0)globalSearchInput.focus();else buttons[Math.min(next,buttons.length-1)]?.focus();
+ }
+});
+document.addEventListener("click",e=>{if(!globalResults.contains(e.target)&&!e.target.closest(".hero-search-pill"))closeGlobalSearch()});
 
 /* 3D galaxy canvas */
 const gc=$("#galaxyCanvas"),gctx=gc.getContext("2d"),gstage=$("#galaxyStage");let galaxyRotX=.25,galaxyRotY=.35,galaxyZoom=1,galaxyAuto=true,gdrag=false,gpx=0,gpy=0;const gstars=Array.from({length:950},(_,i)=>{const arm=i%4,rad=Math.pow(Math.random(),.6)*360,ang=rad*.035+arm*Math.PI/2+(Math.random()-.5)*.7;return{x:Math.cos(ang)*rad+(Math.random()-.5)*30,y:(Math.random()-.5)*45*(1-rad/420),z:Math.sin(ang)*rad+(Math.random()-.5)*30,b:Math.random(),name:i<8?planets[i].name:null}});function resizeGalaxy(){const dpr=Math.min(devicePixelRatio||1,2),r=gstage.getBoundingClientRect();gc.width=r.width*dpr;gc.height=r.height*dpr;gctx.setTransform(dpr,0,0,dpr,0,0)}resizeGalaxy();addEventListener("resize",resizeGalaxy);
@@ -588,7 +698,7 @@ gstage.onclick=e=>{$("#galaxyHud").textContent="Sector scan complete • Local A
 function drawGalaxy(){const r=gstage.getBoundingClientRect(),w=r.width,h=r.height;gctx.clearRect(0,0,w,h);if(galaxyAuto&&!gdrag)galaxyRotY+=.0018;const cy=Math.cos(galaxyRotY),sy=Math.sin(galaxyRotY),cx=Math.cos(galaxyRotX),sx=Math.sin(galaxyRotX);const pts=[];for(const s of gstars){let x=s.x*cy-s.z*sy,z=s.x*sy+s.z*cy,y=s.y;let yy=y*cx-z*sx,zz=y*sx+z*cx;const depth=700+zz*galaxyZoom,scale=520/depth*galaxyZoom;pts.push({x:w/2+x*scale,y:h/2+yy*scale,z:zz,b:s.b,name:s.name,scale})}pts.sort((a,b)=>a.z-b.z);for(const p of pts){const a=Math.max(.12,Math.min(1,.25+p.b*.8));const size=(p.name?4:1.1+p.b*1.8)*Math.max(.5,p.scale*1.3);gctx.beginPath();gctx.fillStyle=p.name?`rgba(150,210,255,${a})`:`rgba(220,230,255,${a})`;gctx.shadowBlur=p.name?18:5;gctx.shadowColor=p.name?"#7fcfff":"#8c7cff";gctx.arc(p.x,p.y,size,0,Math.PI*2);gctx.fill();if(p.name){gctx.shadowBlur=0;gctx.fillStyle="#cbd5ff";gctx.font="11px Arial";gctx.fillText(p.name,p.x+7,p.y-7)}}requestAnimationFrame(drawGalaxy)}drawGalaxy();
 
 /* Size comparison */
-const aSel=$("#compareA"),bSel=$("#compareB");planets.forEach((p,i)=>{aSel.add(new Option(p.name,p.name));bSel.add(new Option(p.name,p.name))});aSel.value="Earth";bSel.value="Jupiter";function comparePlanets(){const a=planets.find(p=>p.name===aSel.value),b=planets.find(p=>p.name===bSel.value),max=Math.max(a.diameter,b.diameter),base=240,sa=Math.max(28,base*a.diameter/max),sb=Math.max(28,base*b.diameter/max);$("#compareStage").innerHTML=`<div class="planet-ball" style="width:${sa}px;height:${sa}px;background:radial-gradient(circle at 35% 30%,#8fd3ff,#3350a7);color:#8fd3ff">${a.name}</div><div class="planet-ball" style="width:${sb}px;height:${sb}px;background:radial-gradient(circle at 35% 30%,#d9a0ff,#6f3aa5);color:#d9a0ff">${b.name}</div>`;$("#compareTextA").textContent=`${a.name}: ${a.diameter.toLocaleString()} km`;$("#compareTextB").textContent=`${b.name}: ${b.diameter.toLocaleString()} km`}comparePlanets();
+const aSel=$("#compareA"),bSel=$("#compareB");planets.forEach((p,i)=>{aSel.add(new Option(p.name,p.name));bSel.add(new Option(p.name,p.name))});aSel.value="Earth";bSel.value="Jupiter";aSel.addEventListener("change",comparePlanets);bSel.addEventListener("change",comparePlanets);function comparePlanets(){const a=planets.find(p=>p.name===aSel.value),b=planets.find(p=>p.name===bSel.value),max=Math.max(a.diameter,b.diameter),base=240,sa=Math.max(28,base*a.diameter/max),sb=Math.max(28,base*b.diameter/max);$("#compareStage").innerHTML=`<div class="planet-ball" style="width:${sa}px;height:${sa}px;background:radial-gradient(circle at 35% 30%,#8fd3ff,#3350a7);color:#8fd3ff">${a.name}</div><div class="planet-ball" style="width:${sb}px;height:${sb}px;background:radial-gradient(circle at 35% 30%,#d9a0ff,#6f3aa5);color:#d9a0ff">${b.name}</div>`;$("#compareTextA").textContent=`${a.name}: ${a.diameter.toLocaleString()} km`;$("#compareTextB").textContent=`${b.name}: ${b.diameter.toLocaleString()} km`}comparePlanets();
 
 /* Avatar + weight storage */
 function updateAvatar(){const name=($("#avatarName").value.trim()||"EXPLORER").toUpperCase(),suit=$("#suitColor").value,badge=$("#badgeColor").value;$("#avatarNameLabel").textContent=name;$("#astronautAvatar").style.setProperty("--suit",suit);$("#astronautAvatar").style.setProperty("--badge",badge);localStorage.setItem("galaxyAvatar",JSON.stringify({name,suit,badge}))}try{const av=JSON.parse(localStorage.getItem("galaxyAvatar")||"null");if(av){$("#avatarName").value=av.name;$("#suitColor").value=av.suit;$("#badgeColor").value=av.badge;updateAvatar()}}catch{}
